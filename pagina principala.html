@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Școlar — Resurse & Anunțuri</title>
+    <meta name="description" content="Articole, resurse și anunțuri pentru elevi și profesori — organizare, resurse și sfaturi.">
+    <link rel="canonical" href="">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pastel-green': {
+                            50: '#f0f9f0',
+                            100: '#dcf2dc',
+                            200: '#bde5bd',
+                            300: '#8fd28f',
+                            400: '#65b965',
+                            500: '#429d42',
+                            600: '#327e32',
+                            700: '#2a642a',
+                            800: '#255025',
+                            900: '#204220',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles for better UX */
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .post-card:hover { transform: translateY(-2px); transition: transform 0.2s; }
+        
+        /* Header and footer styling */
+        .site-header {
+            background: linear-gradient(135deg, #327e32 0%, #429d42 100%);
+            color: white;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .site-footer {
+            background: linear-gradient(135deg, #2a642a 0%, #204220 100%);
+            color: white;
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: #dcf2dc;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: #dcf2dc;
+            transition: width 0.3s;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        .footer-link:hover {
+            color: #dcf2dc;
+            transition: color 0.3s;
+        }
+        
+        .category-btn {
+            transition: all 0.3s;
+        }
+        
+        .category-btn:hover {
+            background-color: #429d42;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        .other-pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .page-card {
+            transition: all 0.3s;
+            border-left: 4px solid #429d42;
+        }
+        
+        .page-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-pastel-green-50 flex flex-col min-h-screen">
+	<link rel="icon" type="image/x-icon" 💡">
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container mx-auto px-4 py-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="text-4xl mr-4">🏫</div>
+                    <div>
+                        <h1 class="text-3xl font-bold">lectiionline.ro</h1>
+                        <p class="text-pastel-green-200">Resurse, anunțuri și sfaturi practice</p>
+                    </div>
+                </div>
+                
+                <nav class="flex space-x-6">
+                    <a href="#" class="nav-link">Acasă</a>
+                    <a href="#articole" class="nav-link">Articole</a>
+                    <a href="#pagini" class="nav-link">Alte pagini</a>
+                    <a href="#despre" class="nav-link">Despre</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <div id="app" class="min-h-screen bg-gradient-to-b from-pastel-green-50 to-white p-6">
+            <!-- Content will be rendered here by JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer mt-auto">
+        <div class="container mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Blog Școlar</h3>
+                    <p class="text-pastel-green-300">Resurse, anunțuri și sfaturi practice pentru elevi și profesori. Acest site este un proiect independent.</p>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Link-uri rapide</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#articole" class="footer-link">Articole recente</a></li>
+                        <li><a href="#organizare" class="footer-link">Organizare</a></li>
+                        <li><a href="#resurse" class="footer-link">Resurse educaționale</a></li>
+                        <li><a href="#pagini" class="footer-link">Alte pagini utile</a></li>
+                    </ul>
+                </div>
+                
+                <div id="contact">
+                    <h3 class="text-xl font-bold mb-4">Contact</h3>
+                    <address class="text-pastel-green-300 not-italic">
+                        <p></p>
+                        <p></p>
+                        <p></p>
+                        <p class="mt-2">Email: lectiionline@gmail.com</p>
+                        <p>Telefon: 021 123 4567</p>
+                    </address>
+                </div>
+            </div>
+            
+            <div class="border-t border-pastel-green-700 mt-8 pt-6 text-center text-pastel-green-400">
+                <p>&copy; 2025 Blog Școlar. Toate drepturile rezervate.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // School Blog Application (converted from React to vanilla JS)
+        // - TailwindCSS for styling
+        // - LocalStorage as mock backend (posts saved locally)
+        // - Search bar
+
+        // State management
+        let state = {
+            posts: [],
+            otherPages: [],
+            query: ''
+        };
+
+        // Initialize the app
+        function init() {
+            loadPosts();
+            loadOtherPages();
+            render();
+        }
+
+        // Load posts from localStorage
+        function loadPosts() {
+            try {
+                const raw = localStorage.getItem('school_blog_posts');
+                if (raw) {
+                    state.posts = JSON.parse(raw);
+                    return;
+                }
+            } catch (e) {
+                console.warn('Error loading posts from localStorage', e);
+            }
+            
+            // Seed example posts if none exist
+            const seed = [
+                {
+                    id: 1,
+                    title: 'Ghid de organizare pentru semestrul 1',
+                    slug: 'ghid-organizare-semestrul-1',
+                    excerpt: 'Sfaturi practice pentru a-ți organiza planul de învățare: calendare, priorități și obiceiuri.',
+                    content: 'Începe cu un calendar realist. Împarte temele în blocuri de 25 de minute (Pomodoro). Notează întâlnirile și termenele limită într-un singur loc. Un plan bine structurat te poate ajuta să fii mai productiv și să eviți stresul în perioadele aglomerate.',
+                    tags: ['organizare', 'sfaturi', 'productivitate'],
+                    publishedAt: '2025-09-01',
+                    link: 'https://example.com/ghid-organizare'
+                },
+                {
+                    id: 2,
+                    title: '10 resurse gratuite pentru matematică',
+                    slug: '10-resurse-matematica',
+                    excerpt: 'Site-uri și canale utile pentru consolidarea conceptelor de algebră și geometrie.',
+                    content: 'Am adunat resurse online, de la lecții video la exerciții interactive. Ideal pentru pregătirea la teste și consolidare. Printre acestea se numără Khan Academy, GeoGebra și platforme românești de învățare interactivă.',
+                    tags: ['resurse', 'matematică'],
+                    publishedAt: '2025-08-20',
+                    link: 'https://example.com/resurse-matematica'
+                },
+                {
+                    id: 3,
+                    title: 'Cum să îți gestionezi timpul eficient',
+                    slug: 'gestiunea-timpului-eficienta',
+                    excerpt: 'Tehnici și metode pentru a-ți optimiza timpul de studiu și a obține rezultate mai bune.',
+                    content: 'Gestiunea eficientă a timpului este esențială pentru succesul academic. Învață cum să îți planifici zilele, să stabilești priorități și să eviți amânarea. Tehnica Pomodoro și matricea Eisenhower sunt doar două dintre metodele pe care le poți aplica.',
+                    tags: ['organizare', 'timp', 'productivitate'],
+                    publishedAt: '2025-09-05',
+                    link: 'https://example.com/gestiune-timp'
+                },
+                {
+                    id: 4,
+                    title: 'Resurse pentru învățarea limbilor străine',
+                    slug: 'resurse-limbistraine',
+                    excerpt: 'Află care sunt cele mai bune aplicații și site-uri pentru a învăța o limbă străină.',
+                    content: 'În era digitală, avem la dispoziție o multitudine de resurse pentru învățarea limbilor străine. De la aplicații mobile precum Duolingo până la platforme de schimb de limbi, oportunitățile sunt nelimitate. Descoperă cum să îți îmbunătățești competențele lingvistice într-un mod distractiv și eficient.',
+                    tags: ['resurse', 'limbi străine', 'aplicații'],
+                    publishedAt: '2025-08-15',
+                    link: 'https://example.com/limbi-straine'
+                }
+            ];
+            
+            state.posts = seed;
+            savePosts();
+        }
+
+        // Load other pages data
+        function loadOtherPages() {
+            state.otherPages = [
+                {
+                    id: 1,
+                    title: 'Calendar Școlar',
+                    description: 'Vezi toate sărbătorile, vacanțele și evenimentele importante din anul școlar.',
+                    icon: '📅',
+                    link: 'https://example.com/calendar'
+                },
+                {
+                    id: 2,
+                    title: 'Programări Consiliere',
+                    description: 'Programează-te la orele de consiliere și direcție cu profesorii tăi.',
+                    icon: '👥',
+                    link: 'https://example.com/programari'
+                },
+                {
+                    id: 3,
+                    title: 'Biblioteca Digitală',
+                    description: 'Accesează manualele și cărțile recomandate în format digital.',
+                    icon: '📚',
+                    link: 'https://example.com/biblioteca'
+                },
+                {
+                    id: 4,
+                    title: 'Teste și Evaluări',
+                    description: 'Verifică-ți cunoștințele cu teste interactive pentru diferite materii.',
+                    icon: '📝',
+                    link: 'https://example.com/teste'
+                },
+                {
+                    id: 5,
+                    title: 'Galerie Foto',
+                    description: 'Vezi poze de la evenimentele școlare și activitățile extracurriculare.',
+                    icon: '📸',
+                    link: 'https://example.com/galerie'
+                },
+                {
+                    id: 6,
+                    title: 'Întrebări Frecvente',
+                    description: 'Găsește răspunsuri la cele mai comune întrebări despre școală.',
+                    icon: '❓',
+                    link: 'https://example.com/intrebari'
+                }
+            ];
+        }
+
+        // Save posts to localStorage
+        function savePosts() {
+            try {
+                localStorage.setItem('school_blog_posts', JSON.stringify(state.posts));
+            } catch (e) {
+                console.warn('Could not save posts to localStorage', e);
+            }
+        }
+
+        // Filter posts based on search query
+        function getFilteredPosts() {
+            if (!state.query) return state.posts;
+            
+            const q = state.query.toLowerCase();
+            return state.posts.filter(p => 
+                p.title.toLowerCase().includes(q) ||
+                (p.excerpt && p.excerpt.toLowerCase().includes(q)) ||
+                (p.content && p.content.toLowerCase().includes(q)) ||
+                (p.tags && p.tags.join(' ').toLowerCase().includes(q))
+            );
+        }
+
+        // Render the application based on current state
+        function render() {
+            document.getElementById('app').innerHTML = `
+                <div class="min-h-screen bg-gradient-to-b from-pastel-green-50 to-white p-6">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="mb-8 text-center">
+                            <h2 class="text-4xl font-bold text-gray-800">Bine ai venit pe Blogul Școlar!</h2>
+                            <p class="text-lg text-gray-600 mt-2 max-w-2xl mx-auto">Descoperă resurse utile, sfaturi practice și articole interesante pentru a-ți îmbunătăți experiența școlară.</p>
+                        </div>
+
+                        <div class="bg-white p-6 rounded-xl shadow mb-8">
+                            <div class="flex flex-col md:flex-row justify-between items-center">
+                                <div class="mb-4 md:mb-0">
+                                    <h3 class="text-xl font-semibold">Caută în articole</h3>
+                                    <p class="text-gray-600">Găsește rapid conținutul care te interesează</p>
+                                </div>
+                                <div class="w-full md:w-auto">
+                                    <input
+                                        aria-label="Caută articole"
+                                        value="${state.query}"
+                                        oninput="state.query=this.value; render();"
+                                        placeholder="Caută lecții, articole, cuvinte cheie..."
+                                        class="px-4 py-2 rounded-lg border w-full md:w-72 focus:ring-2 focus:ring-pastel-green-500 focus:border-transparent"
+                                    />
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Articole Recente Section -->
+                        <section id="articole" class="mb-12">
+                            <h3 class="text-2xl font-bold mb-4 text-gray-800">Articole recente</h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                ${getFilteredPosts().length === 0 ? `
+                                    <div class="col-span-2 bg-white p-6 rounded shadow text-gray-500 text-center">
+                                        <p class="text-lg">Nu s-au găsit rezultate pentru "${state.query}".</p>
+                                        <button onclick="state.query=''; render();" class="mt-2 text-pastel-green-600 hover:underline">Vezi toate articolele</button>
+                                    </div>
+                                ` : getFilteredPosts().map(post => `
+                                    <article class="bg-white p-6 rounded-lg shadow post-card fade-in">
+                                        <a href="${post.link}" target="_blank" class="block">
+                                            <h2 class="text-xl font-semibold hover:text-pastel-green-600 transition">${post.title}</h2>
+                                            <p class="text-sm text-gray-600 mt-1">${post.excerpt}</p>
+                                        </a>
+                                        <div class="mt-4 flex items-center justify-between text-sm">
+                                            <div class="flex items-center gap-2">
+                                                <span class="text-gray-500">${post.publishedAt}</span>
+                                                <div class="flex gap-2">
+                                                    ${post.tags ? post.tags.slice(0, 3).map(tag => `
+                                                        <button
+                                                            onclick="state.query='${tag}'; render();"
+                                                            class="px-2 py-1 rounded-full text-xs border category-btn"
+                                                        >
+                                                            #${tag}
+                                                        </button>
+                                                    `).join('') : ''}
+                                                </div>
+                                            </div>
+                                            <a href="${post.link}" target="_blank" class="text-pastel-green-600 hover:text-pastel-green-800 font-medium">Citește articolul →</a>
+                                        </div>
+                                    </article>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <!-- Alte Pagini Section -->
+                        <section id="pagini" class="mb-12">
+                            <h3 class="text-2xl font-bold mb-4 text-gray-800">Alte pagini utile</h3>
+                            <div class="other-pages-grid">
+                                ${state.otherPages.map(page => `
+                                    <a href="${page.link}" target="_blank" class="page-card bg-white p-5 rounded-lg shadow">
+                                        <div class="flex items-center mb-3">
+                                            <span class="text-2xl mr-3">${page.icon}</span>
+                                            <h4 class="text-lg font-semibold text-gray-800">${page.title}</h4>
+                                        </div>
+                                        <p class="text-gray-600 text-sm">${page.description}</p>
+                                        <div class="mt-3 text-pastel-green-600 font-medium text-sm">Accesează pagina →</div>
+                                    </a>
+                                `).join('')}
+                            </div>
+                        </section>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Left column: categories and about -->
+                            <div class="md:col-span-1">
+                                <div class="space-y-4">
+                                    <div class="bg-white p-4 rounded shadow">
+                                        <h3 class="font-semibold text-lg mb-3">Categorii</h3>
+                                        <div class="mt-3 flex flex-wrap gap-2">
+                                            <button onclick="state.query='organizare'; render();" class="px-3 py-1 rounded-full border text-sm category-btn">Organizare</button>
+                                            <button onclick="state.query='resurse'; render();" class="px-3 py-1 rounded-full border text-sm category-btn">Resurse</button>
+                                            <button onclick="state.query='matematică'; render();" class="px-3 py-1 rounded-full border text-sm category-btn">Matematică</button>
+                                            <button onclick="state.query='productivitate'; render();" class="px-3 py-1 rounded-full border text-sm category-btn">Productivitate</button>
+                                            <button onclick="state.query='limbi străine'; render();" class="px-3 py-1 rounded-full border text-sm category-btn">Limbi străine</button>
+                                            <button onclick="state.query='timp'; render();" class="px-3 py-1 rounded-full border text-sm category-btn">Gestiunea timpului</button>
+                                        </div>
+                                    </div>
+
+                                    <div id="despre" class="bg-white p-4 rounded shadow">
+                                        <h3 class="font-semibold text-lg mb-3">Despre blog</h3>
+                                        <p class="text-sm text-gray-600">Acest blog este dedicat elevilor și profesorilor, oferind resurse educaționale, sfaturi practice pentru organizare și metode eficiente de învățare.</p>
+                                    </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize the application when the page loads
+        window.addEventListener('DOMContentLoaded', init);
+        
+        // Make functions available globally for onclick handlers
+        window.state = state;
+        window.render = render;
+    </script>
+</body>
+</html>
